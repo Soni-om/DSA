@@ -5,16 +5,10 @@ public:
             return s;
 
         string ans;
-
-        for (int i = 0; i < s.length(); i++) {
-            if ((i % 2) == 0) {
-                ans.push_back(s[i]);
-            } else {
-                int n = s[i] - '0';
-                if ((s[i - 1] + n) <= 'z' && (s[i - 1] + n) >= 'a')
-                    ans.push_back(s[i - 1] + n);
-            }
+        ans.push_back(s[0]);
+        for (int i = 1; i < s.length(); i+=2) {
+            s[i] = s[i-1] + (s[i] - '0');
         }
-        return ans;
+        return s;
     }
 };
